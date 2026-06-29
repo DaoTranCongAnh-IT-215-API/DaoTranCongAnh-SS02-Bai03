@@ -11,11 +11,7 @@ students = [
 
 @app.get("/students/active")
 def get_students():
-    active_std = []
-
-    for std in students:
-        if std["status"] == "active":
-            active_std.append(std)
+    active_std = [s for s in students if s.get('status') == "active"]
         
     if not active_std:
         return{
@@ -23,7 +19,5 @@ def get_students():
             "data": active_std
         }
     else:
-        return{
-           "students": active_std
-        }
+        return active_std
 
